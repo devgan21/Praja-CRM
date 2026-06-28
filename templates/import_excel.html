@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Import Excel</h2>
+
+<br>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+
+        <input
+            type="file"
+            name="excel_file"
+            class="form-control"
+            accept=".xlsx,.xls"
+            required>
+
+    </div>
+
+    <button class="btn btn-success">
+        Import Excel
+    </button>
+
+</form>
+
+{% endblock %}s

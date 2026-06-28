@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Contact Details</h2>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr><th>Name</th><td>{{ contact.name }}</td></tr>
+            <tr><th>Gender</th><td>{{ contact.gender }}</td></tr>
+            <tr><th>Designation</th><td>{{ contact.designation }}</td></tr>
+            <tr><th>State</th><td>{{ contact.state }}</td></tr>
+            <tr><th>City</th><td>{{ contact.city }}</td></tr>
+            <tr><th>Ward Name</th><td>{{ contact.ward_name }}</td></tr>
+            <tr><th>Ward Number</th><td>{{ contact.ward_number }}</td></tr>
+            <tr><th>Special Position</th><td>{{ contact.special_position }}</td></tr>
+            <tr><th>Political Party</th><td>{{ contact.political_party }}</td></tr>
+            <tr><th>Contact Number</th><td>{{ contact.contact_number }}</td></tr>
+            <tr><th>Email</th><td>{{ contact.email }}</td></tr>
+            <tr><th>Praja Member</th><td>{{ contact.praja_member }}</td></tr>
+            <tr><th>Fellow</th><td>{{ contact.fellow }}</td></tr>
+            <tr><th>Meeting Mode</th><td>{{ contact.meeting_mode }}</td></tr>
+            <tr><th>Meeting Date</th><td>{{ contact.meeting_date }}</td></tr>
+            <tr><th>Minutes</th><td>{{ contact.minutes }}</td></tr>
+
+        </table>
+
+        <a href="/contacts/" class="btn btn-secondary">
+            Back to Contacts
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

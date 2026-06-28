@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Contacts</h2>
+
+    <div>
+
+        <a href="/contacts/import/" class="btn btn-warning">
+    📥 Import Excel
+</a>
+
+<a href="/contacts/export/" class="btn btn-info">
+    📤 Export Excel
+</a>
+
+<a href="/contacts/add/" class="btn btn-success">
+    + Add Contact
+</a>
+
+    </div>
+
+</div>
+
+<form method="GET" class="mb-4">
+
+    <div class="input-group">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search by Name, City, Phone or Political Party"
+            value="{{ request.GET.search }}">
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+    </div>
+
+</form>
+
+<table class="table table-striped table-hover">
+
+    <thead class="table-success">
+
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>City</th>
+            <th>Political Party</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for contact in contacts %}
+
+        <tr>
+
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.contact_number }}</td>
+            <td>{{ contact.city }}</td>
+            <td>{{ contact.political_party }}</td>
+
+            <td>
+
+                <a href="/contacts/view/{{ contact.id }}/"
+                   class="btn btn-info btn-sm">
+                    View
+                </a>
+
+                <a href="/contacts/edit/{{ contact.id }}/"
+                   class="btn btn-primary btn-sm">
+                    Edit
+                </a>
+
+                <a href="/contacts/delete/{{ contact.id }}/"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure you want to delete this contact?')">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="5" class="text-center">
+                No Contacts Found
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

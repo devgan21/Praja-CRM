@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h5>Total Contacts</h5>
+
+                <h1>{{ total_contacts }}</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h5>Cities</h5>
+
+                <h1>{{ total_cities }}</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h5>Political Parties</h5>
+
+                <h1>{{ total_parties }}</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h5>Praja Members</h5>
+
+                <h1>{{ total_praja_members }}</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

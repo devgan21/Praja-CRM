@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Contact</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Name</label>
+<input class="form-control mb-3" name="name">
+
+<label>Gender</label>
+<input class="form-control mb-3" name="gender">
+
+<label>Designation</label>
+<input class="form-control mb-3" name="designation">
+
+<label>State</label>
+<input class="form-control mb-3" name="state">
+
+<label>City</label>
+<input class="form-control mb-3" name="city">
+
+<label>Ward Name</label>
+<input class="form-control mb-3" name="ward_name">
+
+<label>Ward Number</label>
+<input class="form-control mb-3" name="ward_number">
+
+<label>Special Position</label>
+<input class="form-control mb-3" name="special_position">
+
+<label>Political Party</label>
+<input class="form-control mb-3" name="political_party">
+
+<label>Contact Number</label>
+<input class="form-control mb-3" name="contact_number">
+
+<label>Email</label>
+<input class="form-control mb-3" name="email">
+
+<label>Praja Member</label>
+<input class="form-control mb-3" name="praja_member">
+
+<label>Fellow</label>
+<input class="form-control mb-3" name="fellow">
+
+<label>Meeting Mode</label>
+<input class="form-control mb-3" name="meeting_mode">
+
+<label>Meeting Date</label>
+<input class="form-control mb-3" type="date" name="meeting_date">
+
+<label>Minutes</label>
+<textarea class="form-control mb-3" name="minutes"></textarea>
+
+<button class="btn btn-success">
+Save Contact
+</button>
+
+</form>
+
+{% endblock %}

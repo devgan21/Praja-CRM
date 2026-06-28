@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📊 Reports Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h5>Total Contacts</h5>
+                <h2>{{ total_contacts }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h5>Cities</h5>
+                <h2>{{ total_cities }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h5>Political Parties</h5>
+                <h2>{{ total_parties }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h5>Praja Members</h5>
+                <h2>{{ total_praja }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h4>Party-wise Report</h4>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Political Party</th>
+
+<th>Contacts</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for party in party_report %}
+
+<tr>
+
+<td>{{ party.political_party }}</td>
+
+<td>{{ party.total }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="col-md-6">
+
+<h4>City-wise Report</h4>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>City</th>
+
+<th>Contacts</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for city in city_report %}
+
+<tr>
+
+<td>{{ city.city }}</td>
+
+<td>{{ city.total }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h5>Total Meetings Recorded</h5>
+
+<h2>{{ total_meetings }}</h2>
+
+</div>
+
+</div>
+
+{% endblock %}

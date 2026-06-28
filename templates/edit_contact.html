@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Contact</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input type="text" name="name" class="form-control" value="{{ contact.name }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Gender</label>
+        <input type="text" name="gender" class="form-control" value="{{ contact.gender }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Designation</label>
+        <input type="text" name="designation" class="form-control" value="{{ contact.designation }}">
+    </div>
+
+    <div class="mb-3">
+        <label>State</label>
+        <input type="text" name="state" class="form-control" value="{{ contact.state }}">
+    </div>
+
+    <div class="mb-3">
+        <label>City</label>
+        <input type="text" name="city" class="form-control" value="{{ contact.city }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Ward Name</label>
+        <input type="text" name="ward_name" class="form-control" value="{{ contact.ward_name }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Ward Number</label>
+        <input type="text" name="ward_number" class="form-control" value="{{ contact.ward_number }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Special Position</label>
+        <input type="text" name="special_position" class="form-control" value="{{ contact.special_position }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Political Party</label>
+        <input type="text" name="political_party" class="form-control" value="{{ contact.political_party }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Contact Number</label>
+        <input type="text" name="contact_number" class="form-control" value="{{ contact.contact_number }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ contact.email }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Praja Member</label>
+        <input type="text" name="praja_member" class="form-control" value="{{ contact.praja_member }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Fellow</label>
+        <input type="text" name="fellow" class="form-control" value="{{ contact.fellow }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Meeting Mode</label>
+        <input type="text" name="meeting_mode" class="form-control" value="{{ contact.meeting_mode }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Meeting Date</label>
+        <input type="date" name="meeting_date" class="form-control" value="{{ contact.meeting_date|date:'Y-m-d' }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Minutes</label>
+        <textarea name="minutes" class="form-control">{{ contact.minutes }}</textarea>
+    </div>
+
+    <button class="btn btn-primary">
+        Update Contact
+    </button>
+
+    <a href="/contacts/" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}
